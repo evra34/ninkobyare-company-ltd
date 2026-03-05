@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 96%;
+    --foreground: 20 33% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 33% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 33% 15%;
+
+    --primary: 25 30% 33%;
+    --primary-foreground: 30 33% 96%;
+
+    --secondary: 120 61% 34%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 20% 90%;
+    --muted-foreground: 20 10% 45%;
+
+    --accent: 25 68% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 82%;
+    --input: 30 15% 82%;
+    --ring: 25 30% 33%;
+
+    --radius: 0.5rem;
+
+    --coffee: 25 30% 33%;
+    --coffee-dark: 20 33% 15%;
+    --coffee-light: 30 33% 96%;
+    --coffee-green: 120 61% 34%;
+    --coffee-orange: 25 68% 50%;
+    --coffee-beige: 30 33% 96%;
+
+    --sidebar-background: 20 33% 15%;
+    --sidebar-foreground: 30 33% 96%;
+    --sidebar-primary: 25 68% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 25% 22%;
+    --sidebar-accent-foreground: 30 33% 96%;
+    --sidebar-border: 20 25% 22%;
+    --sidebar-ring: 25 68% 50%;
+  }
+
+  .dark {
+    --background: 20 33% 8%;
+    --foreground: 30 33% 96%;
+    --card: 20 33% 12%;
+    --card-foreground: 30 33% 96%;
+    --popover: 20 33% 12%;
+    --popover-foreground: 30 33% 96%;
+    --primary: 30 33% 90%;
+    --primary-foreground: 20 33% 15%;
+    --secondary: 120 40% 28%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 20 20% 18%;
+    --muted-foreground: 30 15% 60%;
+    --accent: 25 68% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 20 20% 22%;
+    --input: 20 20% 22%;
+    --ring: 30 33% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .hover-coffee {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-coffee:hover {
+    @apply scale-105;
+    box-shadow: 0 0 20px hsl(var(--coffee) / 0.3);
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-glow:hover {
+    box-shadow: 0 0 25px hsl(var(--accent) / 0.4);
+  }
+
+  .text-gradient-coffee {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
