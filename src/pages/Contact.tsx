@@ -1,4 +1,5 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { IconBadge } from '@/components/IconBadge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -94,9 +95,7 @@ export default function Contact() {
             ].map((card, i) => (
               <Card key={card.title} className={`hover-coffee ${cardsAnim.isVisible ? card.anim : 'opacity-0'}`} style={{ animationDelay: `${0.1 * i}s` }}>
                 <CardContent className="p-6">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center mb-3">
-                    <card.icon className="h-5 w-5 text-accent" />
-                  </div>
+                  <IconBadge icon={card.icon} className="mb-3 h-10 w-10 rounded-xl" iconClassName="h-4 w-4" />
                   <h3 className="font-heading text-lg font-semibold mb-2">{card.title}</h3>
                   <div className="text-sm text-muted-foreground">{card.content}</div>
                 </CardContent>

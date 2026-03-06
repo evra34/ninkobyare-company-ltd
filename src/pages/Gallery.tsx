@@ -2,14 +2,15 @@ import { useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Coffee, Factory, Flame, FlaskConical, PackageOpen } from 'lucide-react';
 
 const galleryCategories = ['All', 'Export Bags', 'Machines', 'Roasters', 'Lab Tools', 'Accessories'];
 
 const galleryItems = [
   { title: 'Jumbo Export Bags', category: 'Export Bags', desc: 'Durable woven polypropylene bags ready for shipping.', aspect: 'aspect-square' },
   { title: 'Jute Sacks', category: 'Export Bags', desc: 'Traditional jute bags with moisture-resistant liners.', aspect: 'aspect-[3/4]' },
-  { title: 'Commercial Espresso', category: 'Machines', desc: 'High-volume espresso system in action at a café.', aspect: 'aspect-[4/3]' },
+  { title: 'Commercial Espresso', category: 'Machines', desc: 'High-volume espresso system in action at a cafe.', aspect: 'aspect-[4/3]' },
   { title: 'Drip Brew Station', category: 'Machines', desc: 'Industrial drip brewing for hotels and offices.', aspect: 'aspect-square' },
   { title: 'Home Espresso', category: 'Machines', desc: 'Compact home espresso maker with milk frother.', aspect: 'aspect-[3/4]' },
   { title: 'Sample Roaster', category: 'Roasters', desc: 'Artisan sample roaster for quality control batches.', aspect: 'aspect-[4/3]' },
@@ -29,13 +30,21 @@ const colorMap: Record<string, string> = {
   'Accessories': 'from-violet-800/40 to-violet-600/40',
 };
 
+const categoryIcons: Record<string, LucideIcon> = {
+  'Export Bags': PackageOpen,
+  Machines: Factory,
+  Roasters: Flame,
+  'Lab Tools': FlaskConical,
+  Accessories: Coffee,
+};
+
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const heroAnim = useScrollAnimation();
   const gridAnim = useScrollAnimation();
 
-  const filtered = activeCategory === 'All' ? galleryItems : galleryItems.filter(i => i.category === activeCategory);
+  const filtered = activeCategory === 'All' ? galleryItems : galleryItems.filter((i) => i.category === activeCategory);
   const lightboxItem = lightboxIndex !== null ? filtered[lightboxIndex] : null;
 
   return (
@@ -51,7 +60,6 @@ export default function Gallery() {
 
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
-          {/* Category Filter */}
           <div className="flex flex-wrap gap-2 justify-center mb-10">
             {galleryCategories.map((cat) => (
               <Button
@@ -66,49 +74,72 @@ export default function Gallery() {
             ))}
           </div>
 
-          {/* Masonry Grid */}
           <div ref={gridAnim.ref} className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
-            {filtered.map((item, i) => (
-              <div
-                key={`${item.title}-${activeCategory}`}
-                className={`break-inside-avoid group cursor-pointer overflow-hidden rounded-lg ${gridAnim.isVisible ? 'animate-scale-in' : 'opacity-0'}`}
-                style={{ animationDelay: `${0.08 * i}s` }}
-                onClick={() => setLightboxIndex(i)}
-              >
-                <div className={`relative ${item.aspect} bg-gradient-to-br ${colorMap[item.category] || 'from-muted to-muted/50'} flex items-center justify-center`}>
-                  <span className="text-6xl opacity-60">☕</span>
-                  {/* Sepia hover overlay */}
-                  <div className="absolute inset-0 bg-amber-900/0 group-hover:bg-amber-900/30 transition-all duration-300 flex items-end">
-                    <div className="w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                      <p className="text-white font-heading font-semibold text-sm">{item.title}</p>
+            {filtered.map((item, i) => {
+              const ItemIcon = categoryIcons[item.category] || Coffee;
+
+              return (
+                <div
+                  key={`${item.title}-${activeCategory}`}
+                  className={`break-inside-avoid group cursor-pointer overflow-hidden rounded-lg ${gridAnim.isVisible ? 'animate-scale-in' : 'opacity-0'}`}
+                  style={{ animationDelay: `${0.08 * i}s` }}
+                  onClick={() => setLightboxIndex(i)}
+                >
+                  <div className={`relative ${item.aspect} bg-gradient-to-br ${colorMap[item.category] || 'from-muted to-muted/50'} flex items-center justify-center`}>
+                    <ItemIcon className="h-16 w-16 text-white/70 transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-1 motion-safe:animate-[icon-float_4s_ease-in-out_infinite]" />
+                    <div className="absolute inset-0 bg-amber-900/0 group-hover:bg-amber-900/30 transition-all duration-300 flex items-end">
+                      <div className="w-full p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <p className="text-white font-heading font-semibold text-sm">{item.title}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Lightbox */}
       <Dialog open={lightboxIndex !== null} onOpenChange={() => setLightboxIndex(null)}>
         <DialogContent className="max-w-3xl p-0 overflow-hidden">
           {lightboxItem && (
             <div>
-              <div className={`aspect-video bg-gradient-to-br ${colorMap[lightboxItem.category] || 'from-muted to-muted/50'} flex items-center justify-center`}>
-                <span className="text-8xl opacity-50">☕</span>
-              </div>
+              {(() => {
+                const LightboxIcon = categoryIcons[lightboxItem.category] || Coffee;
+
+                return (
+                  <div className={`aspect-video bg-gradient-to-br ${colorMap[lightboxItem.category] || 'from-muted to-muted/50'} flex items-center justify-center`}>
+                    <LightboxIcon className="h-24 w-24 text-white/60 motion-safe:animate-[icon-float_4s_ease-in-out_infinite]" />
+                  </div>
+                );
+              })()}
               <div className="p-6">
                 <h3 className="font-heading text-xl font-semibold text-foreground">{lightboxItem.title}</h3>
                 <p className="text-sm text-muted-foreground mt-1">{lightboxItem.desc}</p>
               </div>
               <div className="absolute top-1/2 left-2 -translate-y-1/2">
-                <Button size="icon" variant="ghost" className="bg-background/80" onClick={(e) => { e.stopPropagation(); setLightboxIndex(Math.max(0, (lightboxIndex ?? 0) - 1)); }}>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="bg-background/80"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(Math.max(0, (lightboxIndex ?? 0) - 1));
+                  }}
+                >
                   <ChevronLeft className="h-5 w-5" />
                 </Button>
               </div>
               <div className="absolute top-1/2 right-2 -translate-y-1/2">
-                <Button size="icon" variant="ghost" className="bg-background/80" onClick={(e) => { e.stopPropagation(); setLightboxIndex(Math.min(filtered.length - 1, (lightboxIndex ?? 0) + 1)); }}>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="bg-background/80"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLightboxIndex(Math.min(filtered.length - 1, (lightboxIndex ?? 0) + 1));
+                  }}
+                >
                   <ChevronRight className="h-5 w-5" />
                 </Button>
               </div>

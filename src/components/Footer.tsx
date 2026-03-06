@@ -43,7 +43,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <Logo className="[&_svg]:text-accent [&_span]:text-primary-foreground" />
+            <Logo className="inline-block" />
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
               Your Coffee Equipment Experts. Specializing in premium coffee machines, export packaging, and equipment in Kampala, Uganda.
             </p>

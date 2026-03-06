@@ -2,19 +2,20 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollAnimation, useParallax } from '@/hooks/useScrollAnimation';
 import { RequestQuoteModal } from '@/components/RequestQuoteModal';
+import { IconBadge } from '@/components/IconBadge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Shield, Truck, Headphones, Award, Phone, ArrowRight } from 'lucide-react';
+import { Shield, Truck, Headphones, Award, Phone, ArrowRight, Coffee, Factory, Flame, FlaskConical, Package, Cog } from 'lucide-react';
 
 const featuredProducts = [
-  { title: 'Coffee Export Bags', desc: 'Durable jute & burlap bags with moisture-resistant liners for international shipping.', img: '☕' },
-  { title: 'Commercial Machines', desc: 'High-volume espresso and brewing systems for cafes and restaurants.', img: '🏭' },
-  { title: 'Coffee Roasters', desc: 'Small-batch and industrial roasting machines with precision temperature control.', img: '🔥' },
-  { title: 'Lab Coffee Tools', desc: 'Moisture meters, refractometers, and cupping sets for quality testing.', img: '🔬' },
-  { title: 'Packaging Equipment', desc: 'Sealers, labelers, and vacuum packers for professional export preparation.', img: '📦' },
-  { title: 'Coffee Grinders', desc: 'Electric and manual burr grinders with adjustable coarseness settings.', img: '⚙️' },
+  { title: 'Coffee Export Bags', desc: 'Durable jute & burlap bags with moisture-resistant liners for international shipping.', icon: Coffee },
+  { title: 'Commercial Machines', desc: 'High-volume espresso and brewing systems for cafes and restaurants.', icon: Factory },
+  { title: 'Coffee Roasters', desc: 'Small-batch and industrial roasting machines with precision temperature control.', icon: Flame },
+  { title: 'Lab Coffee Tools', desc: 'Moisture meters, refractometers, and cupping sets for quality testing.', icon: FlaskConical },
+  { title: 'Packaging Equipment', desc: 'Sealers, labelers, and vacuum packers for professional export preparation.', icon: Package },
+  { title: 'Coffee Grinders', desc: 'Electric and manual burr grinders with adjustable coarseness settings.', icon: Cog },
 ];
 
 const whyChooseUs = [
@@ -83,9 +84,7 @@ export default function Index() {
                 style={{ animationDelay: `${0.1 * i}s` }}
               >
                 <CardContent className="p-6">
-                  <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                    {product.img}
-                  </div>
+                  <IconBadge icon={product.icon} className="mb-4" />
                   <h3 className="font-heading text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors duration-300">
                     {product.title}
                   </h3>
@@ -116,9 +115,7 @@ export default function Index() {
                 style={{ animationDelay: `${0.15 * i}s` }}
               >
                 <CardContent className="p-6">
-                  <div className="mx-auto w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-                    <item.icon className="h-7 w-7 text-accent" />
-                  </div>
+                  <IconBadge icon={item.icon} className="mx-auto mb-4" />
                   <h3 className="font-heading text-lg font-semibold text-foreground mb-2">{item.title}</h3>
                   <p className="text-sm text-muted-foreground">{item.desc}</p>
                 </CardContent>

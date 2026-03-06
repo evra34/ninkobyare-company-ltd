@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { IconBadge } from '@/components/IconBadge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -62,9 +63,7 @@ export default function Services() {
               >
                 <AccordionTrigger className="py-4 hover:no-underline">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center shrink-0">
-                      <service.icon className="h-5 w-5 text-accent" />
-                    </div>
+                    <IconBadge icon={service.icon} className="h-10 w-10 rounded-xl shrink-0" iconClassName="h-4 w-4" />
                     <div className="text-left">
                       <h3 className="font-heading text-lg font-semibold">{service.title}</h3>
                       <p className="text-sm text-muted-foreground">{service.desc}</p>

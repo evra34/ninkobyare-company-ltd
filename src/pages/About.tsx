@@ -1,4 +1,5 @@
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { IconBadge } from '@/components/IconBadge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Users, Target, Lightbulb, Star } from 'lucide-react';
 
@@ -71,9 +72,7 @@ export default function About() {
             {values.map((v, i) => (
               <Card key={v.title} className={`text-center hover-coffee ${valuesAnim.isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: `${0.15 * i}s` }}>
                 <CardContent className="p-6">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center mb-3">
-                    <v.icon className="h-6 w-6 text-accent" />
-                  </div>
+                  <IconBadge icon={v.icon} className="mx-auto mb-3 h-12 w-12 rounded-xl" iconClassName="h-5 w-5" />
                   <h3 className="font-heading text-lg font-semibold mb-2">{v.title}</h3>
                   <p className="text-sm text-muted-foreground">{v.desc}</p>
                 </CardContent>
@@ -125,9 +124,7 @@ export default function About() {
                 <div className="relative h-72 transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
                   {/* Front */}
                   <div className="absolute inset-0 [backface-visibility:hidden] rounded-lg bg-card border border-border flex flex-col items-center justify-center p-6">
-                    <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center mb-4 text-3xl">
-                      <Target className="h-8 w-8 text-accent" />
-                    </div>
+                    <IconBadge icon={Target} className="mb-4 h-20 w-20 rounded-3xl" iconClassName="h-8 w-8" />
                     <h3 className="font-heading text-lg font-semibold text-foreground">{member.name}</h3>
                     <p className="text-sm text-accent">{member.role}</p>
                   </div>

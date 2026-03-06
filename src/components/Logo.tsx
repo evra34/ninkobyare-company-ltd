@@ -1,12 +1,13 @@
-import { Coffee } from 'lucide-react';
+import logoImage from '@/assets/ninkorabye-logo.png';
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
-      <Coffee className="h-8 w-8 text-accent" />
-      <span className="font-heading text-2xl font-bold tracking-tight text-primary">
-        Ninkobyare
-      </span>
+    <div className={className}>
+      <img
+        src={logoImage}
+        alt="Ninkobyare Company logo"
+        className="h-11 w-auto max-w-[180px] object-contain"
+      />
     </div>
   );
 }

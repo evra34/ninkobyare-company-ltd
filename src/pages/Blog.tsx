@@ -4,12 +4,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, ArrowRight } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { Calendar, ArrowRight, Newspaper, Wrench, TrendingUp, BookOpenCheck } from 'lucide-react';
 
 const articles = [
   {
     title: 'Guide to Choosing Coffee Export Bags',
-    excerpt: 'Learn the key factors — material, capacity, moisture resistance — when selecting export bags for green coffee beans.',
+    excerpt: 'Learn the key factors - material, capacity, and moisture resistance - when selecting export bags for green coffee beans.',
     category: 'Equipment Guide', date: 'Feb 15, 2026',
     tags: ['Export', 'Packaging', 'Guide'],
   },
@@ -26,10 +27,10 @@ const articles = [
     tags: ['Uganda', 'Export', 'Trends'],
   },
   {
-    title: 'Espresso Machine Buying Guide for Cafés',
-    excerpt: 'Single vs. double group heads, boiler types, and features to consider when equipping your café.',
+    title: 'Espresso Machine Buying Guide for Cafes',
+    excerpt: 'Single vs. double group heads, boiler types, and features to consider when equipping your cafe.',
     category: 'Equipment Guide', date: 'Dec 20, 2025',
-    tags: ['Espresso', 'Café', 'Guide'],
+    tags: ['Espresso', 'Cafe', 'Guide'],
   },
   {
     title: 'The Science of Coffee Cupping',
@@ -41,12 +42,19 @@ const articles = [
 
 const blogCategories = ['All', 'Equipment Guide', 'Maintenance', 'Industry', 'Education'];
 
+const categoryIcons: Record<string, LucideIcon> = {
+  'Equipment Guide': Newspaper,
+  Maintenance: Wrench,
+  Industry: TrendingUp,
+  Education: BookOpenCheck,
+};
+
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState('All');
   const heroAnim = useScrollAnimation();
   const gridAnim = useScrollAnimation();
 
-  const filtered = activeCategory === 'All' ? articles : articles.filter(a => a.category === activeCategory);
+  const filtered = activeCategory === 'All' ? articles : articles.filter((a) => a.category === activeCategory);
 
   return (
     <>
@@ -62,51 +70,57 @@ export default function Blog() {
       <section className="py-12 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-8">
-            {/* Main */}
             <div className="flex-1">
               <div className="flex flex-wrap gap-2 mb-8">
                 {blogCategories.map((cat) => (
-                  <Button key={cat} variant={activeCategory === cat ? 'default' : 'outline'} size="sm"
+                  <Button
+                    key={cat}
+                    variant={activeCategory === cat ? 'default' : 'outline'}
+                    size="sm"
                     className={activeCategory === cat ? 'bg-accent text-accent-foreground' : ''}
-                    onClick={() => setActiveCategory(cat)}>
+                    onClick={() => setActiveCategory(cat)}
+                  >
                     {cat}
                   </Button>
                 ))}
               </div>
               <div ref={gridAnim.ref} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {filtered.map((article, i) => (
-                  <Card key={article.title} className={`group hover-coffee border-border/50 ${gridAnim.isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: `${0.1 * i}s` }}>
-                    <CardContent className="p-0">
-                      <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                        <span className="text-5xl opacity-40">📰</span>
-                      </div>
-                      <div className="p-5">
-                        <div className="flex items-center gap-2 mb-3">
-                          <Badge variant="secondary" className="text-xs bg-secondary/20 text-secondary">{article.category}</Badge>
-                          <span className="text-xs text-muted-foreground flex items-center gap-1"><Calendar className="h-3 w-3" />{article.date}</span>
+                {filtered.map((article, i) => {
+                  const ArticleIcon = categoryIcons[article.category] || Newspaper;
+
+                  return (
+                    <Card key={article.title} className={`group hover-coffee border-border/50 ${gridAnim.isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: `${0.1 * i}s` }}>
+                      <CardContent className="p-0">
+                        <div className="aspect-video bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
+                          <ArticleIcon className="h-14 w-14 text-primary/45 transition-transform duration-500 group-hover:scale-110 group-hover:-translate-y-1 motion-safe:animate-[icon-float_4s_ease-in-out_infinite]" />
                         </div>
-                        <h3 className="font-heading text-lg font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">{article.title}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">{article.excerpt}</p>
-                        <div className="flex flex-wrap gap-1 mb-3">
-                          {article.tags.map(t => <Badge key={t} variant="outline" className="text-xs">{t}</Badge>)}
+                        <div className="p-5">
+                          <div className="flex items-center gap-2 mb-3">
+                            <Badge variant="secondary" className="text-xs bg-secondary/20 text-secondary">{article.category}</Badge>
+                            <span className="text-xs text-muted-foreground flex items-center gap-1"><Calendar className="h-3 w-3" />{article.date}</span>
+                          </div>
+                          <h3 className="font-heading text-lg font-semibold text-foreground mb-2 group-hover:text-accent transition-colors">{article.title}</h3>
+                          <p className="text-sm text-muted-foreground leading-relaxed mb-4">{article.excerpt}</p>
+                          <div className="flex flex-wrap gap-1 mb-3">
+                            {article.tags.map((t) => <Badge key={t} variant="outline" className="text-xs">{t}</Badge>)}
+                          </div>
+                          <Button variant="ghost" size="sm" className="text-accent hover:text-accent/80 p-0 h-auto">
+                            Read More <ArrowRight className="ml-1 h-3 w-3" />
+                          </Button>
                         </div>
-                        <Button variant="ghost" size="sm" className="text-accent hover:text-accent/80 p-0 h-auto">
-                          Read More <ArrowRight className="ml-1 h-3 w-3" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                      </CardContent>
+                    </Card>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Sidebar */}
             <aside className="lg:w-72 shrink-0 space-y-6">
               <Card>
                 <CardContent className="p-5">
                   <h3 className="font-heading text-lg font-semibold mb-3">Recent Posts</h3>
                   <ul className="space-y-3">
-                    {articles.slice(0, 3).map(a => (
+                    {articles.slice(0, 3).map((a) => (
                       <li key={a.title}>
                         <p className="text-sm font-medium text-foreground hover:text-accent cursor-pointer transition-colors">{a.title}</p>
                         <p className="text-xs text-muted-foreground">{a.date}</p>
